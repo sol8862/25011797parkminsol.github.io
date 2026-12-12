@@ -162,13 +162,13 @@ body:not(.member-ready) .shell,body:not(.member-ready) #accountBar{display:none!
 <main class="shell">
   <header class="top"><div class="brand"><div class="mark">KM</div><div><h1>시험 피드백 작성기</h1><p>핵심만 입력하면 학부모용 문장으로 정리됩니다.</p></div></div><div class="top-actions"><button class="primary" id="saveStudentBtn">학생 저장</button><button class="ghost" id="copyStudentBtn">학생 복사</button><button class="ghost" id="newDraftBtn">＋ 학생 추가</button><button class="ghost" id="draftListBtn">저장 목록</button><button class="ghost" id="pdfGuideBtn">PDF 저장 방법</button><button class="ghost" id="resetBtn">현재 내용 초기화</button><button class="ghost" id="imageTop">이미지 저장</button><button class="secondary" id="printTop">인쇄 · PDF</button></div></header>
   <aside class="student-sidebar"><h2>학생 목록</h2><p class="hint">저장한 학생을 눌러 이어서 편집하세요.</p><div id="studentIndex"></div></aside>
-<section class="local-tools"><button class="ghost" id="connectPcBtn">PC 자동 저장 위치 선택</button><button class="ghost" id="downloadBackupBtn">백업 다운로드</button><span id="pcStatus" class="hint">PC 자동 저장 위치를 선택하세요.</span></section><div class="edit-status"><span id="lastEditor"></span><button id="historyButton" type="button" class="ghost">누가 수정했나요? · 기록 보기</button></div><div class="layout">
+<section class="local-tools"><button class="ghost" id="connectPcBtn">PC 자동 저장 위치 선택</button><button class="ghost" id="downloadBackupBtn">백업 다운로드</button><button type="button" class="ghost" id="saveOne">현재 학생 JSON 저장</button><button type="button" class="ghost" id="restoreBackupBtn">작성본 복원</button><span id="pcStatus" class="hint">PC 자동 저장 위치를 선택하세요.</span></section><div class="edit-status"><span id="lastEditor"></span><button id="historyButton" type="button" class="ghost">누가 수정했나요? · 기록 보기</button></div><div class="layout">
     <section class="panel editor-panel"><div class="panel-head"><h2>피드백 내용 입력</h2><span class="hint">입력 즉시 오른쪽에 반영됩니다</span></div><div class="form">
       <div class="section"><h3 class="section-title"><span class="num">1</span>기본 정보</h3><div class="basic-info"><section class="basic-group writing-group"><h4>작성 정보</h4><div class="basic-fields"><div class="field"><label for="date">작성일</label><input id="date" type="date"></div><div class="field"><label for="examDate">시험일</label><input id="examDate" type="date"></div><div class="field"><label for="teacher">작성자</label><input id="teacher" placeholder="작성자명"></div></div></section><section class="basic-group school-group"><h4>학교 · 학년</h4><div class="basic-fields"><div class="field span2"><label for="school">학교</label><input id="school" placeholder="예: 신관중학교"></div><div class="field span2"><label>학교급</label><input id="schoolLevel" type="hidden" value="고등"><div id="schoolLevelToggle" class="chips"><button type="button" class="chip" data-value="중등">중등</button><button type="button" class="chip" data-value="고등">고등</button></div></div><div class="field"><label for="grade">학년</label><select id="grade" hidden><option value="">선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select><div id="gradeToggle" class="chips"><button type="button" class="chip" data-value="1학년">1학년</button><button type="button" class="chip" data-value="2학년">2학년</button><button type="button" class="chip" data-value="3학년">3학년</button></div></div></div></section><section class="basic-group student-group"><h4>학생 · 시험</h4><div class="basic-fields"><div class="field"><label for="student">학생명</label><input id="student" placeholder="예: 김시윤"></div><div class="field"><label for="term">시험</label><select id="term"><option>1학기 중간고사</option><option>1학기 기말고사</option><option>2학기 중간고사</option><option>2학기 기말고사</option></select></div><div class="field"><label for="subject">과목</label><input id="subject" value="국어" readonly></div></div></section><section class="basic-group curriculum-group"><h4>교과서 · 시험 범위</h4><div class="basic-fields"><div id="semesterOptions" class="field span2"><label>학기</label><input id="semester" type="hidden" value="1학기"><div id="semesterToggle" class="chips"><button type="button" class="chip" data-value="1학기">1학기</button><button type="button" class="chip" data-value="2학기">2학기</button></div></div><input id="textbook" type="hidden" value="공통국어 1"><div class="span4"><label>출판사</label><input id="publisher" type="hidden" value="동아"><div id="publisherToggle" class="chips"><button type="button" class="chip" data-value="동아">동아</button><button type="button" class="chip" data-value="미래엔">미래엔</button><button type="button" class="chip" data-value="비상">비상</button><button type="button" class="chip" data-value="지학사">지학사</button><button type="button" class="chip" data-value="창비">창비</button><button type="button" class="chip" data-value="천재">천재</button><button type="button" class="chip" data-value="해냄">해냄</button><button type="button" class="chip" data-value="금성">금성</button><button type="button" class="chip" data-value="기타">기타</button></div><div id="authorOptions" hidden><label>교과서 저자</label><input id="textbookAuthor" type="hidden"><div id="authorToggle" class="chips"></div></div><div id="unitChips" class="chips unit-chips"></div><p id="unitNote" class="hint"></p></div><div class="field span4"><label for="examScope">이번 시험 범위 · 선택한 단원</label><input id="examScope" placeholder="단원을 선택하거나 직접 입력하세요"></div></div></section><section class="basic-group score-group"><h4>점수</h4><div class="basic-fields"><div class="field span2"><label for="scoreOverride">실제 점수 · 직접 수정</label><input id="scoreOverride" type="number" min="0" step="0.1" placeholder="빈칸이면 문항 점수 자동 계산"></div><div class="field span2"><label for="totalScoreOverride">총점 · 직접 수정</label><input id="totalScoreOverride" type="number" min="0" step="0.1" placeholder="빈칸이면 배점 합계 자동 계산"></div><div class="span4"><p id="calculatedScore" class="hint"></p></div></div></section><datalist id="rangeChoices"></datalist>
       </div></div>
       <div class="section"><h3 class="section-title"><span class="num">2</span>시험문제 분석</h3><div class="field"><label for="examAnalysis">이번 시험 분석 · 보고서 상단에 표시</label><textarea id="examAnalysis" placeholder="시험의 전체적인 특징, 출제 경향, 난이도와 풀이 시 유의할 점 등을 자유롭게 작성해 주세요."></textarea><p class="hint">문단과 줄바꿈을 그대로 반영합니다. 비워 두면 보고서에서 숨겨집니다.</p></div><div class="question-tools"><div class="field"><label for="questionCount">문항 수</label><input id="questionCount" type="number" min="1" max="50" value="20"></div><button class="primary" id="makeQuestions" type="button">문항표 만들기</button></div><div class="q-labels"><span>번호</span><span>범위</span><span>결과</span><span>배점</span><span>평가 요소·유형</span><span></span></div><div id="questionList" class="question-list"></div><button class="add" id="addQuestion" type="button">＋ 문항 추가</button><p class="hint">X를 선택한 문항은 아래 오답 분석에도 자동으로 추가됩니다.</p></div>
       <div class="section"><h3 class="section-title"><span class="num">3</span>향상된 점</h3><p id="protectedText" class="hint protected-text"></p><div class="chips" id="strengthChips"></div><div class="field direct-field" style="margin-top:12px"><label for="strengthMemo">이번 시험에서 달라진 점 · 관찰 메모</label><textarea id="strengthMemo" placeholder="예: 뉴욕제과점은 준비 초반에 자주 틀렸지만, 반복 연습 후 이번 시험에서는 관련 문항을 모두 맞혔음"></textarea></div><p class="hint">실제 관찰한 준비 과정과 성과를 적어 주세요. 향후 지도 계획은 아래 학습 방안에 입력하세요.</p></div>
-      <div class="section"><h3 class="section-title"><span class="num">4</span>오답 분석</h3><p class="hint">오답 분석 글은 오른쪽 미리보기에서 길게 작성할 수 있습니다. 인쇄·이미지 저장 시 다음 장에 ‘오답 분석 (계속)’으로 이어집니다.</p><div id="wrongList" class="wrong-list"></div><button class="add" id="addWrong">＋ 오답 추가</button></div>
+      <div class="section"><h3 class="section-title"><span class="num">4</span>오답 분석</h3><p class="hint">오답 분석 글은 오른쪽 미리보기에서 길게 작성할 수 있습니다. 인쇄·이미지 저장 시 다음 장에 ‘오답 분석 (계속)’으로 이어집니다.</p><label>보고서 오답 분석 표시<select id="wrongSectionMode"><option value="auto">내용이 있을 때 표시</option><option value="show">항상 표시</option><option value="hide">숨기기</option></select></label><div id="wrongList" class="wrong-list"></div><button class="add" id="addWrong">＋ 오답 추가</button></div>
       <div class="section"><h3 class="section-title"><span class="num">5</span>향후 학습 방안</h3><label class="auto-plan-control"><input id="autoPlanFromErrors" type="checkbox" checked>오답에 맞춘 지도 계획 자동 반영</label><p id="autoPlanSummary" class="hint"></p><div class="chips" id="planChips" style="margin-top:12px"></div><div class="field" style="margin-top:12px"><label for="nextScope">다음 시험 범위·집중 단원</label><input id="nextScope" placeholder="예: 음운 체계와 소설·향가"></div><div class="field direct-field" style="margin-top:12px"><label for="planMemo">향후 학습 방안 직접 입력</label><textarea id="planMemo" placeholder="선택지에 없는 지도 계획을 직접 입력하세요. 예: 작품의 핵심 내용을 먼저 정리한 뒤 다양한 문제에 적용하도록 지도"></textarea></div><p class="hint">선택지와 직접 입력을 함께 사용할 수 있습니다.</p></div>
     </div></section>
     <aside class="preview-wrap panel"><div class="panel-head"><h2>완성된 피드백 <span class="hint">문장을 눌러 직접 수정 가능</span></h2><div class="preview-tools"><button class="ghost" id="restoreBtn">자동 문장 복원</button><button class="ghost" id="copyBtn">문장 복사</button><button class="ghost" id="imageBtn">이미지 저장</button><button class="primary" id="printBtn">인쇄</button></div></div><div class="preview"><article class="doc" id="doc">
@@ -183,7 +183,7 @@ body:not(.member-ready) .shell,body:not(.member-ready) #accountBar{display:none!
 <dialog class="draft-dialog" id="draftDialog"><div class="guide-head"><div><h2>저장된 작성본</h2><p class="hint" style="margin-top:3px">‘학생 추가’를 누를 때마다 작성본이 목록에 계속 추가됩니다.</p></div><button class="guide-close" id="draftClose" type="button" aria-label="닫기">×</button></div><div class="draft-list" id="draftList"></div></dialog>
 <dialog id="historyDialog" class="guide-dialog"><div class="guide-head"><h2>학생 수정 기록</h2><button id="historyClose" class="guide-close" type="button">×</button></div><div class="guide-body"><label>조회 범위 <select id="historyScope"><option value="current">현재 학생</option><option value="all">전체 학생 · 삭제 기록 포함</option></select></label><p id="historyMessage" role="status"></p><div id="historyList"></div><button id="historyMore" class="ghost" hidden>이전 기록 더 보기</button></div></dialog><div class="toast" id="toast">복사했습니다.</div>
 <template id="wrongTemplate"><div class="wrong-row"><div class="field"><label>번호</label><input class="qnum" placeholder="예: 9"></div><div class="field concept"><label>관련 개념·유형</label><input class="qconcept" placeholder="예: 글의 내용 이해"></div><div class="field"><label>오답 원인</label><select class="qreason"><option value="">선택</option><option>개념을 정확하게 구분하지 못해</option><option>문제의 요구 사항을 정확히 파악하지 못해</option><option>본문의 내용을 끝까지 확인하지 않아</option><option>학습한 개념을 문제에 적용하지 못해</option><option>선지의 표현을 세밀하게 비교하지 못해</option><option>시간 부족으로 충분히 검토하지 못해</option><option>단순 실수로 답을 잘못 표시해</option><option value="__custom__">직접 입력</option></select></div><button class="icon-btn remove" aria-label="오답 삭제">×</button><div class="field custom-reason" hidden><label>오답 원인 직접 입력</label><input class="qcustom" placeholder="예: 작품 속 인물의 관계를 정확히 파악하지 못해"></div></div></template>
-<template id="questionTemplate"><div class="question-row"><input class="item-num" aria-label="문항 번호"><div class="range-wrap"><input list="rangeChoices" class="qrange" aria-label="시험 범위" placeholder="선택 단원 또는 직접 입력"><button type="button" class="range-toggle">범위 선택</button><div class="range-menu" hidden></div></div><button type="button" class="qresult" value="O">○</button><div class="score-stepper"><input class="qscore" type="number" min="0" step="0.1" aria-label="배점" value="3.5"><div><button type="button" data-score-step="0.1" aria-label="배점 0.1점 올리기">▲</button><button type="button" data-score-step="-0.1" aria-label="배점 0.1점 내리기">▼</button></div></div><div class="qtype-wrap"><select class="qtype-select" aria-label="평가 요소 또는 유형"><option value="">평가 요소·유형 선택</option><option>글의 내용 이해</option><option>핵심 내용·주제 파악</option><option>세부 내용 파악</option><option>글의 구조·전개 방식 이해</option><option>문맥에 따른 어휘 의미 파악</option><option>표현 방법·효과 이해</option><option>자료·사례 적용</option><option>추론·비판적 이해</option><option>문법 개념 이해 및 적용</option><option>작품의 내용·인물 이해</option><option>서술자의 특징</option><option>화자·서술자·작가의 의도 파악</option><option>서술형 조건 반영</option><option value="__custom__">직접 입력</option></select><input class="qtype-custom" aria-label="평가 요소 또는 유형 직접 입력" placeholder="평가 요소·유형 직접 입력" hidden></div><button class="icon-btn remove-q" aria-label="문항 삭제">×</button></div></template>
+<template id="questionTemplate"><div class="question-row"><input class="item-num" aria-label="문항 번호"><div class="range-wrap"><input list="rangeChoices" class="qrange" aria-label="시험 범위" placeholder="선택 단원 또는 직접 입력"><button type="button" class="range-toggle">범위 선택</button><div class="range-menu" hidden></div></div><button type="button" class="qresult" value="O">○</button><div class="score-stepper"><input class="qscore" type="number" min="0" step="0.1" aria-label="배점" value="3.5"><div><button type="button" data-score-step="0.1" aria-label="배점 0.1점 올리기">▲</button><button type="button" data-score-step="-0.1" aria-label="배점 0.1점 내리기">▼</button></div></div><div class="qtype-wrap"><input type="number" class="qearned" min="0" step="any" aria-label="부분점수" placeholder="부분점수" hidden><select class="qtype-select" aria-label="평가 요소 또는 유형"><option value="">평가 요소·유형 선택</option><option>글의 내용 이해</option><option>핵심 내용·주제 파악</option><option>세부 내용 파악</option><option>글의 구조·전개 방식 이해</option><option>문맥에 따른 어휘 의미 파악</option><option>표현 방법·효과 이해</option><option>자료·사례 적용</option><option>추론·비판적 이해</option><option>문법 개념 이해 및 적용</option><option>작품의 내용·인물 이해</option><option>서술자의 특징</option><option>화자·서술자·작가의 의도 파악</option><option>서술형 조건 반영</option><option value="__custom__">직접 입력</option></select><input class="qtype-custom" aria-label="평가 요소 또는 유형 직접 입력" placeholder="평가 요소·유형 직접 입력" hidden></div><button class="icon-btn remove-q" aria-label="문항 삭제">×</button></div></template>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js"></script>
 <script>
@@ -214,7 +214,7 @@ const strengths=['핵심 개념 이해','문제 해결력 향상','작품 분석
 
   function circled(n){return ['①','②','③','④','⑤','⑥','⑦','⑧'][n-1]||`${n}.`}
   function setText(sel,text,ph){const el=$(sel),manual=Object.prototype.hasOwnProperty.call(manualEdits,sel);el.textContent=manual?manualEdits[sel]:(text||ph);el.classList.toggle('placeholder',!manual&&!text)}
-  function collectData(){const data={schemaVersion:5,savedAt:Date.now(),selectedUnits:[...selectedUnits],autoPlanFromErrors:$('#autoPlanFromErrors').checked,logoData:''};$$('.shell input,.shell select,.shell textarea').forEach(x=>{if(x.id&&x.type!=='file'&&x.type!=='checkbox')data[x.id]=x.value});data.selectedStrengths=selectedStrengths;data.selectedPlans=selectedPlans;data.manualEdits=manualEdits;data.questions=$$('.question-row').map(r=>({n:r.querySelector('.item-num').value,range:r.querySelector('.qrange').value,result:r.querySelector('.qresult').value,score:r.querySelector('.qscore').value,scorePending:r.querySelector('.qscore').value==='',type:getQuestionType(r)}));data.wrongs=$$('.wrong-row').map(r=>({n:r.querySelector('.qnum').value,c:r.querySelector('.qconcept').value,r:r.querySelector('.qreason').value,custom:r.querySelector('.qcustom').value,auto:r.dataset.auto==='1'}));return data}
+  function collectData(){const data={schemaVersion:5,savedAt:Date.now(),selectedUnits:[...selectedUnits],autoPlanFromErrors:$('#autoPlanFromErrors').checked,logoData:''};$$('.shell input,.shell select,.shell textarea').forEach(x=>{if(x.id&&x.type!=='file'&&x.type!=='checkbox')data[x.id]=x.value});data.selectedStrengths=selectedStrengths;data.selectedPlans=selectedPlans;data.manualEdits=manualEdits;data.questions=$$('.question-row').map(r=>({n:r.querySelector('.item-num').value,range:r.querySelector('.qrange').value,result:r.querySelector('.qresult').value,score:r.querySelector('.qscore').value,earned:r.querySelector('.qearned').value,scorePending:r.querySelector('.qscore').value==='',type:getQuestionType(r)}));data.wrongs=$$('.wrong-row').map(r=>({n:r.querySelector('.qnum').value,c:r.querySelector('.qconcept').value,r:r.querySelector('.qreason').value,custom:r.querySelector('.qcustom').value,auto:r.dataset.auto==='1'}));return data}
 
   function copyText(){const text=[['이번 시험 분석','#outExamAnalysis'],['향상된 점','#outStrength'],['오답 분석','#outWrong'],['향후 학습 방안','#outPlan']].filter(([,sel])=>!$(sel).closest('.feedback-block,.exam-analysis-block').hidden).map(([title,sel])=>`[${title}]\n${$(sel).innerText}`).join('\n\n');navigator.clipboard.writeText(text).then(()=>toast('피드백 문장을 복사했습니다.'))}
 
@@ -228,7 +228,7 @@ const strengths=['핵심 개념 이해','문제 해결력 향상','작품 분석
   function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
   function restoreStudent(id, data){
     isRestoring=true;currentDraftId=id;rememberStudent();
-    const baseline={date:today(),examDate:'',teacher:window.kmCloud.displayName||'',school:'',grade:'',schoolLevel:'고등',semester:'1학기',term:'1학기 중간고사',student:'',subject:'국어',questionCount:'20',examAnalysis:'',strengthMemo:'',nextScope:'',planMemo:'',scoreOverride:'',totalScoreOverride:'',textbook:'공통국어 1',publisher:'동아',textbookAuthor:'',examScope:''};
+    const baseline={wrongSectionMode:'auto',date:today(),examDate:'',teacher:window.kmCloud.displayName||'',school:'',grade:'',schoolLevel:'고등',semester:'1학기',term:'1학기 중간고사',student:'',subject:'국어',questionCount:'20',examAnalysis:'',strengthMemo:'',nextScope:'',planMemo:'',scoreOverride:'',totalScoreOverride:'',textbook:'공통국어 1',publisher:'동아',textbookAuthor:'',examScope:''};
     for(const [key,value] of Object.entries({...baseline,...data})){const el=document.getElementById(key);if(el&&typeof value==='string'&&el.matches('input,select,textarea')&&el.type!=='file')el.value=value}
     if(!data.schoolLevel&&data.school?.includes('중학교'))$('#schoolLevel').value='중등';
     if(!data.semester)$('#semester').value=data.textbook==='공통국어 2'||data.term?.startsWith('2학기')?'2학기':'1학기';
@@ -237,7 +237,7 @@ const strengths=['핵심 개념 이해','문제 해결력 향상','작품 분석
     $('#subject').value='국어';selectedStrengths.splice(0,selectedStrengths.length,...(data.selectedStrengths||[]));selectedPlans.splice(0,selectedPlans.length,...(data.selectedPlans||[]));manualEdits=JSON.parse(JSON.stringify(data.manualEdits||{}));
     $$('#strengthChips .chip').forEach(b=>b.classList.toggle('active',selectedStrengths.includes(b.textContent)));$$('#planChips .chip').forEach(b=>b.classList.toggle('active',selectedPlans.includes(b.textContent)));
     $('#questionList').replaceChildren();$('#wrongList').replaceChildren();
-    (Array.isArray(data.questions)?data.questions:Array.from({length:20},(_,i)=>({n:String(i+1)}))).map(row=>({...row,result:row.result==null||row.result===''?'O':row.result,score:row.scorePending===true?'':row.score==null||row.score===''||((data.schemaVersion||0)<5&&Number(row.score)===3)?'3.5':row.score})).forEach(addQuestion);
+    (Array.isArray(data.questions)?data.questions:Array.from({length:20},(_,i)=>({n:String(i+1)}))).map(row=>({...row,result:row.result==null||row.result===''?'O':row.result,score:row.scorePending===true?'':row.score==null||row.score===''?'3.5':row.score})).forEach(addQuestion);
     (data.wrongs||[]).forEach(addWrong);$('#questionCount').value=$$('.question-row').length;
     $('#autoPlanFromErrors').checked=data.autoPlanFromErrors!==false;
     selectedUnits=[...(data.selectedUnits||[])];refreshCurriculum();applyLogo(data.logoData||getLogo());
@@ -268,7 +268,8 @@ const strengths=['핵심 개념 이해','문제 해결력 향상','작품 분석
   function addQuestion(data={}){
     const frag=$('#questionTemplate').content.cloneNode(true);$('#questionList').appendChild(frag);const el=$('#questionList').lastElementChild;
     el.querySelector('.item-num').value=data.n??String($$('.question-row').length);el.querySelector('.qrange').value=data.range||'';
-    const result=el.querySelector('.qresult');result.value=data.result==null||data.result===''?'O':data.result;const paint=()=>{result.textContent=result.value==='O'?'○':result.value==='X'?'×':result.value;result.dataset.result=result.value;result.setAttribute('aria-label','결과 '+result.value+' · 클릭하면 변경')};paint();
+    const partial=el.querySelector('.qearned');partial.value=data.earned??'';
+    const result=el.querySelector('.qresult');result.value=data.result==null||data.result===''?'O':data.result;const paint=()=>{partial.hidden=result.value!=='△';result.textContent=result.value==='O'?'○':result.value==='X'?'×':result.value;result.dataset.result=result.value;result.setAttribute('aria-label','결과 '+result.value+' · 클릭하면 변경')};paint();
     result.onclick=()=>{const order=['O','X','△','-'];result.value=order[(order.indexOf(result.value)+1)%order.length];paint();syncWrongFromQuestions();update()};
     const score=el.querySelector('.qscore');score.value=data.scorePending===true?'':data.score==null||data.score===''?'3.5':data.score;
     el.querySelectorAll('[data-score-step]').forEach(b=>b.onclick=()=>{score.value=Math.max(0,Math.round(((Number(score.value)||0)+Number(b.dataset.scoreStep))*10)/10).toFixed(1);update()});
@@ -280,26 +281,31 @@ const strengths=['핵심 개념 이해','문제 해결력 향상','작품 분석
     el.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',()=>{syncWrongFromQuestions();update()}));
     el.querySelector('.remove-q').onclick=()=>{el.remove();$('#questionCount').value=$$('.question-row').length;syncWrongFromQuestions();update()};
     el.querySelectorAll('input,select,button.qresult').forEach(input=>input.addEventListener('keydown',event=>{
-      if(event.key!=='Enter')return;event.preventDefault();const rows=$$('.question-row'),index=rows.indexOf(el);let next=rows[index+1];
+      if(event.isComposing||event.key!=='Enter')return;event.preventDefault();const rows=$$('.question-row'),index=rows.indexOf(el);let next=rows[index+1];
       if(!next&&input.classList.contains('item-num')){next=addQuestion();$('#questionCount').value=$$('.question-row').length}
       if(!next)return;
-      const selector=input.classList.contains('item-num')?'.item-num':input.classList.contains('qrange')?'.qrange':input.classList.contains('qscore')?'.qscore':input.classList.contains('qresult')?'.qresult':input.classList.contains('qtype-custom')?'.qtype-custom':'.qtype-select';
-      if(selector==='.item-num'){const n=Number(input.value);if(Number.isInteger(n))next.querySelector('.item-num').value=String(n+1);syncWrongFromQuestions();update()}
+      const selector=input.classList.contains('item-num')?'.item-num':input.classList.contains('qrange')?'.qrange':input.classList.contains('qearned')?'.qearned':input.classList.contains('qscore')?'.qscore':input.classList.contains('qresult')?'.qresult':input.classList.contains('qtype-custom')?'.qtype-custom':'.qtype-select';
+      if(selector==='.item-num'){const n=Number(input.value);if(input.value.trim()&&Number.isInteger(n)&&!next.querySelector('.item-num').value.trim())next.querySelector('.item-num').value=String(n+1);syncWrongFromQuestions();update()}
       const target=next.querySelector(selector);if(target.hidden)return;target.focus();target.select?.();
     }));return el;
   }
   function renderQuestions(){
     const rows=$$('.question-row'),body=$('#outQuestions');body.replaceChildren();const count=value=>rows.filter(r=>r.querySelector('.qresult').value===value).length;
-    const total=rows.reduce((s,r)=>s+(Number(r.querySelector('.qscore').value)||0),0),earned=rows.reduce((s,r)=>s+(r.querySelector('.qresult').value==='O'?(Number(r.querySelector('.qscore').value)||0):0),0),fmt=v=>String(Math.round((v+Number.EPSILON)*10000)/10000);
+    const partialPoints=row=>{
+      const value=row.querySelector('.qearned').value;
+      return Math.min(Number(row.querySelector('.qscore').value)||0,Math.max(0,Number(value)||0));
+    };
+    const total=rows.reduce((s,r)=>s+(Number(r.querySelector('.qscore').value)||0),0),earned=rows.reduce((s,r)=>s+(r.querySelector('.qresult').value==='O'?(Number(r.querySelector('.qscore').value)||0):r.querySelector('.qresult').value==='△'?partialPoints(r):0),0),fmt=v=>String(Math.round((v+Number.EPSILON)*10000)/10000);
     $('#statTotal').textContent=rows.length+'문항';$('#statCorrect').textContent=count('O')+'문항';$('#statWrong').textContent=`오답 ${count('X')} · 확인 △ ${count('△')}`;
     $('#statScore').textContent=fmt($('#scoreOverride').value!==''?Number($('#scoreOverride').value):earned)+'점';$('#statTotalScore').textContent='총점 '+fmt($('#totalScoreOverride').value!==''?Number($('#totalScoreOverride').value):total)+'점';
     const missingScores=rows.filter(row=>row.querySelector('.qscore').value==='').length,graded=rows.some(row=>['O','X','△'].includes(row.querySelector('.qresult').value));
+    if(graded&&count('-'))$('#statWrong').textContent+=' · 미채점 '+count('-');
     if(!graded){$('#statCorrect').textContent='-';$('#statWrong').textContent='미채점 '+rows.length+'문항'}
-    if($('#scoreOverride').value===''&&(!graded||missingScores))$('#statScore').textContent=!graded?'미채점':'확인 필요';
+    if($('#scoreOverride').value===''&&(!graded||missingScores||count('-')))$('#statScore').textContent=!graded?'미채점':'확인 필요';
     if($('#totalScoreOverride').value===''&&missingScores)$('#statTotalScore').textContent='총점 확인 필요 · 배점 미입력 '+missingScores+'문항';
-    $('#calculatedScore').textContent=`문항 계산: ${fmt(earned)} / ${fmt(total)}점 · △는 자동 계산에서 0점, 실제 부분점수는 점수 칸에서 수정${count('-')?' · 미채점 '+count('-')+'문항':''}${missingScores?' · 배점 미입력 '+missingScores+'문항':''}`;
+    $('#calculatedScore').textContent=`문항 계산: ${fmt(earned)} / ${fmt(total)}점 · △ 부분점수는 배점 한도 내 반영 · 미입력 시 0점${count('-')?' · 미채점 '+count('-')+'문항':''}${missingScores?' · 배점 미입력 '+missingScores+'문항':''}`;
     for(const row of rows){const result=row.querySelector('.qresult').value,tr=document.createElement('tr');tr.className=result==='O'?'is-correct':result==='X'?'is-wrong':'is-partial';
-      const values=[row.querySelector('.item-num').value,row.querySelector('.qrange').value,result==='O'?'○':result==='X'?'×':result,row.querySelector('.qscore').value,getQuestionType(row)];
+      const values=[row.querySelector('.item-num').value,row.querySelector('.qrange').value,result==='O'?'○':result==='X'?'×':result==='△'&&row.querySelector('.qearned').value!==''?'△ '+fmt(partialPoints(row))+'점':result,row.querySelector('.qscore').value,getQuestionType(row)];
       values.forEach((value,i)=>{const td=document.createElement('td');td.textContent=i===3&&value?Number(value).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:4})+'점':(value||'-');if(i===2)td.className='result-cell';tr.append(td)});body.append(tr);
     }
   }
@@ -419,7 +425,8 @@ const strengths=['핵심 개념 이해','문제 해결력 향상','작품 분석
     // Derive visibility without deleting protected text or changing saved student data.
     const hasWrongQuestions=$$('.question-row .qresult').some(input=>['X','△'].includes(input.value));
     const hasWrongNotes=$$('.wrong-row').some(row=>[...row.querySelectorAll('input,select')].some(input=>input.value.trim()));
-    $('#outWrong').closest('.feedback-block').hidden=!(hasWrongQuestions||hasWrongNotes);
+    const mode=$('#wrongSectionMode').value;
+    $('#outWrong').closest('.feedback-block').hidden=mode==='hide'||(mode!=='show'&&!(hasWrongQuestions||hasWrongNotes||manualEdits['#outWrong']?.trim()));
     $('#protectedText').textContent=Object.keys(manualEdits).length?'직접 수정한 문장 보호 중 · 바꾸려는 항목의 ‘새로 작성’을 누르면 현재 입력으로 다시 작성합니다.':'선택에 맞춰 문장을 자동 작성합니다. 결과를 직접 고치면 그 문장을 보호합니다.';save();
   }
 
@@ -1362,6 +1369,80 @@ const strengths=['핵심 개념 이해','문제 해결력 향상','작품 분석
       tx.onerror=tx.onabort=()=>{db.close();reject(tx.error||new Error('저장 위치 기록 실패'))};
     }catch(error){db.close();reject(error)}};
   })}
+  $('#saveOne').onclick=()=>{
+    const draft=collectData();
+    draft.examOverview=draft.examAnalysis;
+    const file={format:'km-feedback-recovery-v1',id:currentDraftId,draft};
+    downloadBlob(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}),(draft.student||'학생')+'_시험피드백_저장본.json');
+  };
+  const restoreDialog=document.createElement('dialog');
+  restoreDialog.className='guide-dialog';
+  restoreDialog.innerHTML=`
+    <form method="dialog">
+      <h2>학생 작성본 복원</h2>
+      <p>선택한 작성본의 사본이 공동 저장소에 추가됩니다. 기존 작성본은 유지됩니다.</p>
+      <label>JSON 백업 파일 <input type="file" accept=".json,application/json"></label>
+      <p role="status"></p>
+      <select aria-label="복원할 작성본" style="width:100%" hidden></select>
+      <p><button type="submit" class="ghost">취소</button>
+      <button type="button" disabled>새 작성본으로 복원</button></p>
+    </form>`;
+  document.body.append(restoreDialog);
+  const filePicker=restoreDialog.querySelector('input'), choice=restoreDialog.querySelector('select');
+  const notice=restoreDialog.querySelector('[role=status]'), applyCopy=restoreDialog.querySelector('[type=button]');
+  let copies=[];
+  $('#restoreBackupBtn').onclick=()=>{
+    filePicker.value='';copies=[];choice.replaceChildren();choice.hidden=true;
+    notice.textContent='학생 작성본 백업 또는 미동기화 복원용 파일을 선택하세요.';
+    applyCopy.disabled=true;restoreDialog.showModal();
+  };
+  function checkDraft(d,keys){
+    const record=x=>x && typeof x==='object' && !Array.isArray(x);
+    const strings=x=>Array.isArray(x)&&x.every(v=>typeof v==='string');
+    const rows=x=>Array.isArray(x)&&x.every(row=>record(row)&&Object.values(row).every(v=>v==null||['string','boolean','number'].includes(typeof v)));
+    if(!record(d)||typeof d.student!=='string'||!rows(d.questions)||!rows(d.wrongs||[])||
+       ![d.selectedUnits,d.selectedStrengths,d.selectedPlans].every(x=>strings(x||[]))||
+       !record(d.manualEdits||{})||!strings(Object.values(d.manualEdits||{}))||
+       !['school','term','examOverview','examAnalysis'].every(k=>d[k]==null||typeof d[k]==='string')||
+       d.questions.some(q=>q.n==null||!['O','X','△','-',null,undefined,''].includes(q.result)||
+         (q.score!=null && (!Number.isFinite(Number(q.score))||Number(q.score)<0))))
+      throw Error('학생 작성본 형식을 확인하세요. 시험 분석 파일은 시험지 JSON 입력에서 열어 주세요.');
+    const questions=d.questions.map(q=>({...q,result:q.result||'-',
+      scorePending:q.scorePending===true||q.score==null||q.score===''}));
+    // Restore only editor fields. Never apply unrelated element IDs from a backup.
+    const copy={};
+    for(const key of keys){
+      if(Object.hasOwn(d,key))copy[key]=d[key];
+    }
+    return {...copy,questions,examAnalysis:String(d.examAnalysis??d.examOverview??'')};
+  }
+  filePicker.onchange=async()=>{
+    const file=filePicker.files[0];
+    choice.replaceChildren();choice.hidden=true;applyCopy.disabled=true;copies=[];
+    if(!file)return;
+    try{
+      const data=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+      if(filePicker.files[0]!==file)return;
+      const source=data?.draft??data?.drafts??data?.cache??data;
+      const list=Array.isArray(source?.questions)?[source]:Object.values(source||{});
+      if(!list.length)throw Error('작성본이 없습니다.');
+      const keys=Object.keys(collectData());
+      copies=list.map(d=>checkDraft(d,keys));
+      copies.forEach((d,i)=>choice.add(new Option([i+1,d.student||'이름 없음',d.school,d.term,d.date,d.questions.length+'문항'].filter(Boolean).join(' · '),i)));
+      notice.textContent=copies.length+'건 중 복원할 작성본을 선택하세요.';
+      choice.hidden=false;applyCopy.disabled=false;
+    }catch(e){notice.textContent=e instanceof SyntaxError?'JSON 파일을 읽을 수 없습니다.':e.message}
+  };
+  applyCopy.onclick=async()=>{
+    const copy=copies[choice.selectedIndex];
+    if(!copy)return;
+    save();
+    restoreDialog.close();
+    restoreStudent(newDraftId(),copy);
+    save();
+    try{await window.kmCloud.flush();toast('새 작성본으로 복원했습니다.')}
+    catch{toast('복원본의 공동 저장 실패 · 위쪽 안내를 확인하세요.')}
+  };
   function backupBlob(){return new Blob([JSON.stringify({format:'km-feedback-backup',version:1,exportedAt:new Date().toISOString(),drafts:readDrafts()},null,2)],{type:'application/json'})}
   function schedulePc(){if(!pc.dir)return;clearTimeout(pc.timer);pc.timer=setTimeout(()=>writePc(),800)}
   function writePc(){
