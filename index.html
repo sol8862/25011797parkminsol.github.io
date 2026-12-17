@@ -42,11 +42,9 @@
   
 [hidden]{display:none!important}
 body:not(.member-ready) .shell,body:not(.member-ready) #accountBar{display:none!important}
-.account-gate{max-width:440px;margin:8vh auto;padding:26px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
-.account-gate h1{font-size:1.35rem;margin:0 0 8px}.account-gate .field{margin:14px 0}.account-gate form button{margin:5px 5px 5px 0}.account-message{white-space:pre-wrap;color:#8e3b25;font-size:.9rem;overflow-wrap:anywhere}
 .account-bar{max-width:1432px;margin:16px auto 0;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.account-bar #cloudStatus{flex:1;font-size:.85rem}.account-bar button{padding:7px 10px}.account-bar small{color:var(--muted)}
-@media(max-width:620px){.account-gate{margin:24px 12px}.account-bar{margin:12px}.account-bar #cloudStatus{flex-basis:100%}}
-@media print{#accountGate,#accountBar{display:none!important}}
+@media(max-width:620px){.account-bar{margin:12px}.account-bar #cloudStatus{flex-basis:100%}}
+@media print{#workspaceStatus,#accountBar{display:none!important}}
 
 .edit-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:.85rem}.history-item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.history-item small{display:block;color:var(--muted);margin:4px 0}.history-item li{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}#historyDialog{max-height:85vh;overflow:auto}.shell{position:relative;padding-left:264px;max-width:1720px}.top{grid-column:1/-1}.student-sidebar{position:absolute;left:24px;top:115px;width:220px;max-height:75vh;overflow:auto;background:white;padding:14px;border:1px solid var(--line);border-radius:14px}.student-sidebar h2{font-size:1rem;margin:0}.student-sidebar .draft-item{padding:8px;margin-top:8px;grid-template-columns:1fr}.student-open{border:0;background:transparent;text-align:left;padding:0;min-width:0;color:var(--ink)}.student-open strong,.student-open small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.student-open small{color:var(--muted);font-size:.7rem}.draft-delete{font-size:.72rem;padding:4px;border-radius:6px}.local-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.local-tools .hint{margin:0}.logo-label{cursor:pointer}.span4{grid-column:1/-1}.span4>label{font-weight:700;font-size:.8rem;display:block;margin-bottom:7px}.unit-chips{margin-top:10px}.unit-chips .chip{font-size:.76rem;padding:6px 9px}.protected-text{padding:9px;border:1px solid #ecd691;background:#fff9e8;border-radius:9px;margin-bottom:12px}.question-row,.q-labels{grid-template-columns:52px 1fr 54px 90px 1.35fr 36px}.qresult{height:38px;border:1px solid var(--line);border-radius:8px;background:white;font-size:1.15rem;font-weight:bold}.qresult[data-result="O"]{color:#245b47;background:#edf7f0}.qresult[data-result="X"]{color:#b54343;background:#fff0ef}.qresult[data-result="△"]{color:#99701a;background:#fff8df}.range-wrap{min-width:0;position:relative}.range-toggle{border:1px solid var(--line);border-radius:5px;background:white;color:var(--green);font-size:.68rem;margin-top:3px}.range-menu{position:absolute;z-index:10;left:0;top:100%;width:min(320px,80vw);max-height:220px;overflow:auto;padding:9px;background:white;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);display:flex;gap:6px;flex-wrap:wrap}.range-menu .chip{font-size:.72rem;white-space:normal;text-align:left}.score-stepper{display:flex;gap:3px;min-width:0}.score-stepper .qscore{width:65px;min-width:0;padding:8px 4px;appearance:textfield}.qscore::-webkit-inner-spin-button{appearance:none}.score-stepper>div{display:grid;gap:1px}.score-stepper button{padding:0 4px;border:1px solid var(--line);border-radius:3px;background:white;font-size:9px}.report-edit-only{margin-left:auto;font-size:.65rem;padding:4px 7px}.image-capture-stage .report-edit-only{display:none!important}.feedback-page .feedback-block p{white-space:pre-wrap;text-align:left}.print-page{overflow:visible}.analysis-table .is-partial .result-cell{color:#99701a}
 @media(max-width:1250px){.shell{padding-left:24px}.student-sidebar{position:static;width:auto;max-height:240px;margin-bottom:15px}.student-sidebar #studentIndex{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px}}
@@ -168,18 +166,8 @@ body:not(.member-ready) .shell,body:not(.member-ready) #accountBar{display:none!
 </style></head>
 <body>
 <script>if(location.search)history.replaceState(null,"",location.pathname);</script>
-<section id="accountGate" class="account-gate" aria-labelledby="accountTitle">
-<h1 id="accountTitle">KM 시험 피드백 작성기</h1>
-<p class="hint">이름을 입력하면 공동 작성본을 열 수 있습니다.</p>
-<form id="accountForm" onsubmit="return false">
-<div class="field"><label for="entryName">이름<input id="entryName" name="member" maxlength="40" autocomplete="name" placeholder="예: 박민솔 선생님" required></label></div>
-<p class="hint">입력한 이름이 수정 기록에 표시됩니다. 본인 인증은 하지 않으며, 주소를 아는 누구나 학생 자료를 읽고 수정할 수 있습니다.</p>
-<button id="accountSubmit" class="primary" type="submit">입장하기</button>
-</form>
-<p id="accountMessage" class="account-message" role="status" aria-live="polite"></p>
-
-</section>
-<div id="accountBar" class="account-bar"><strong id="memberName"></strong><small>공동 저장소 · 이름 입력 기준, 본인 인증 없음</small><span id="cloudStatus" role="status" aria-live="polite">연결 중…</span><button id="recoveryButton" class="ghost" hidden>미동기화 백업 다운로드</button><button id="backupButton" class="ghost" hidden>현재 내용 백업</button><button id="refreshButton" class="ghost">최신 목록 불러오기</button><button id="logoutButton" class="ghost">이름 변경</button></div>
+<div id="workspaceStatus" class="account-bar" role="status"><span id="accountMessage">공동 작성본을 불러오는 중…</span><button class="ghost" id="retryWorkspace" hidden>다시 연결</button></div>
+<div id="accountBar" class="account-bar"><small>공동 저장소 · 주소를 아는 누구나 학생 자료를 읽고 수정할 수 있습니다.</small><span id="cloudStatus" role="status" aria-live="polite">연결 중…</span><button id="recoveryButton" class="ghost" hidden>미동기화 백업 다운로드</button><button id="backupButton" class="ghost" hidden>현재 내용 백업</button><button id="refreshButton" class="ghost">최신 목록 불러오기</button></div>
 <main class="shell">
   <header class="top"><div class="brand"><div class="mark">KM</div><div><h1>시험 피드백 작성기</h1><p>핵심만 입력하면 학부모용 문장으로 정리됩니다.</p></div></div><div class="top-actions"><button class="primary" id="saveStudentBtn">학생 저장</button><button class="ghost" id="copyStudentBtn">학생 복사</button><button class="ghost" id="newDraftBtn">＋ 학생 추가</button><button class="ghost" id="draftListBtn">저장 목록</button><button class="ghost" id="pdfGuideBtn">PDF 저장 방법</button><button class="ghost" id="resetBtn">현재 내용 초기화</button><button class="ghost" id="imageTop">이미지 저장</button><button class="secondary" id="printTop">인쇄 · PDF</button></div></header>
   <aside class="student-sidebar"><h2>학생 목록</h2><p class="hint">저장한 학생을 눌러 이어서 편집하세요.</p><div id="studentIndex"></div></aside>
@@ -1806,16 +1794,26 @@ $('#examJsonApply').onclick=async()=>{if(!jsonExam||jsonApplying)return;try{
 
 </script>
 <script>
-/* Name-only public workspace. The RPCs explicitly allow anonymous access; names are self-declared. */
 (() => {
   'use strict';
-  if (!window.supabase) {document.querySelector('#accountMessage').textContent='연결 도구를 불러오지 못했습니다. 새로고침해 주세요.';return;}
+  const message=document.querySelector('#accountMessage');
+  const retry=document.querySelector('#retryWorkspace');
+  retry.onclick=()=>location.reload();
+  function connectionError(){
+    message.textContent='공동 작성본을 불러오지 못했습니다. 연결 상태를 확인해 주세요.';
+    retry.hidden=false;
+  }
+  if(!window.supabase){connectionError();return}
   const client = supabase.createClient('https://rzvmvlicindkczbamdqq.supabase.co', 'sb_publishable_wyDMEFl7PgVDAw3u3Fby8Q_U1Xr1HKd', {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-  const gate = document.querySelector('#accountGate');
-  const authForm = document.querySelector('#accountForm');
-  let visitor = null;
-  const identity = () => ({visitor_name:visitor.name,visitor_id:visitor.id});
-  const message = document.querySelector('#accountMessage');
+  // Keep the previous browser ID so unsynced backups remain recoverable.
+  let id;
+  try{
+    const previous=localStorage.getItem('kmEntryName');
+    id=localStorage.getItem('kmWorkspaceVisitor')||(previous&&localStorage.getItem('kmPublicVisitor:'+previous));
+  }catch{}
+  if(!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id||''))id=crypto.randomUUID();
+  try{localStorage.setItem('kmWorkspaceVisitor',id)}catch{}
+  const identity=()=>({visitor_name:'방문자 '+id.slice(0,6),visitor_id:id});
   const status = document.querySelector('#cloudStatus');
   let cache = {}, versions = {}, committed = {}, timer, running, blocked = false, started = false;
   const editMeta={};
@@ -1873,17 +1871,17 @@ $('#examJsonApply').onclick=async()=>{if(!jsonExam||jsonApplying)return;try{
     else { try { await flush(); location.reload(); } catch {} }
   };
   async function openWorkspace() {
-    if (!visitor) return;
+
     const all = [];
     for (let offset = 0; ; offset += 500) {
       const {data, error: loadError} = await client.rpc('km_public_list',{...identity(),page_offset:offset,page_size:500});
       if (loadError) throw loadError;
       all.push(...data); if (data.length < 500) break;
     }
-    window.kmCloud.userId=visitor.id;window.kmCloud.displayName=visitor.name;
+    window.kmCloud.userId=id;window.kmCloud.displayName='';
     cache = {}; versions = {}; committed = {};
     for (const row of all) { cache[row.draft_id] = row.data; committed[row.draft_id] = clone(row.data); versions[row.draft_id] = row.version;editMeta[row.draft_id]=row; }
-    let local=null;try{local=JSON.parse(localStorage.getItem('kmDraftBackup:'+visitor.id)||'null')}catch{}
+    let local=null;try{local=JSON.parse(localStorage.getItem('kmDraftBackup:'+id)||'null')}catch{}
     if(local?.cache&&local?.committed){
       for(const id of new Set([...Object.keys(local.cache),...Object.keys(local.committed)])){
         if(fingerprint(local.cache[id])===fingerprint(local.committed[id]))continue;
@@ -1891,35 +1889,16 @@ $('#examJsonApply').onclick=async()=>{if(!jsonExam||jsonApplying)return;try{
         if(local.cache[id])cache[id]=clone(local.cache[id]);else delete cache[id];
       }
     }
-    document.querySelector('#memberName').textContent = visitor.name;
-    gate.hidden = true; document.body.classList.add('member-ready');
+    document.querySelector('#workspaceStatus').hidden=true;
+    document.body.classList.add('member-ready');
     if (!started) { started = true; window.bootEditor(); }
     window.kmCloud.write(cache);
     if(!blocked)inform(window.kmRecovery?'다른 참여자 수정으로 복원하지 못한 내용이 있습니다. 미동기화 백업을 다운로드하세요.':'공동 작성본을 불러왔습니다.');
   }
-  const busy = (form, value) => form.querySelectorAll('button').forEach(button => button.disabled = value);
-  function visitorForName(name){
-    const key='kmPublicVisitor:'+name;let id;try{id=localStorage.getItem(key)}catch{}
-    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||''))id=crypto.randomUUID();
-    try{localStorage.setItem(key,id);localStorage.setItem('kmEntryName',name)}catch{}
-    return {name,id};
-  }
-  authForm.onsubmit = async event => {
-    event.preventDefault();if(document.querySelector('#accountSubmit').disabled)return;const name=authForm.elements.member.value.trim();
-    if(!name||name.length>40){message.textContent='이름을 1~40자로 입력해 주세요.';return}
-    busy(authForm,true);message.textContent='공동 작성본을 불러오는 중…';visitor=visitorForName(name);
-    try {await openWorkspace();}
-    catch(error){message.textContent=error.code==='PGRST202'?'이름 입장용 Supabase 설정이 아직 적용되지 않았습니다. 관리자가 SQL 설정을 실행한 뒤 다시 입장해 주세요.':'연결하지 못했습니다: '+error.message;}
-    finally{busy(authForm,false)}
-  };
-  document.querySelector('#logoutButton').onclick=async()=>{
-    try{if(started)await flush();try{localStorage.removeItem('kmEntryName')}catch{}location.reload()}
-    catch(error){if(started)fail(error);else message.textContent=error.message}
-  };
   window.addEventListener('beforeunload', event => {
     if (blocked || running || [...new Set([...Object.keys(cache), ...Object.keys(committed)])].some(id => fingerprint(cache[id]) !== fingerprint(committed[id]))) { event.preventDefault(); event.returnValue = ''; }
   });
-  try{authForm.elements.member.value=localStorage.getItem('kmEntryName')||''}catch{}
+  openWorkspace().catch(connectionError);
 
 })();
 
